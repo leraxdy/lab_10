@@ -1,0 +1,104 @@
+﻿@model WebApplication2.Models.ViewModels.PerformanceJournalViewModel
+
+@{
+    ViewData["Title"] = "Журнал успішності";
+}
+
+<h1 class="mb-4">Журнал успішності студентів</h1>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <h5 class="mb-0">Фільтри</h5>
+    </div>
+    <div class="card-body">
+        <form method="get" class="form-row">
+            <div class="form-group col-md-5">
+                <label>Дисципліна:</label>
+                <select name="subjectId" class="form-control">
+                    <option value="">-- Усі дисципліни --</option>
+                    @if (Model.Subjects != null)
+                    {
+                        @foreach (var subject in Model.Subjects)
+                        {
+                            <option value="@subject.Value" selected="@(subject.Value == Model.SelectedSubjectId?.ToString())">
+                                @subject.Text
+                            </option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="form-group col-md-5">
+                <label>Група:</label>
+                <select name="group" class="form-control">
+                    <option value="">-- Усі групи --</option>
+                    @if (Model.Groups != null)
+                    {
+                        @foreach (var groupItem in Model.Groups)
+                        {
+                            <option value="@groupItem.Value" selected="@(groupItem.Value == Model.SelectedGroup)">
+                                @groupItem.Text
+                            </option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="form-group col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary btn-block">Фільтрувати</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@if (Model.Records != null && Model.Records.Any())
+{
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">Результати (@Model.Records.Count записів)</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th>Група</th>
+                            <th>Студент</th>
+                            <th>Дисципліна</th>
+                            <th>Оцінка</th>
+                            <th>Кафедра</th>
+                            <th>Факультет</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var record in Model.Records)
+                        {
+                            <tr>
+                                <td>@record.Group</td>
+                                <td>@record.Student</td>
+                                <td>@record.Subject</td>
+                                <td>
+                                    @{
+                                        var badgeClass = record.Grade >= 90 ? "badge-success" :
+                                        record.Grade >= 75 ? "badge-primary" :
+                                        record.Grade >= 60 ? "badge-warning" :
+                                        "badge-danger";
+                                    }
+                                    <span class="badge @badgeClass">
+                                        @record.Grade
+                                    </span>
+                                </td>
+                                <td>@record.Department</td>
+                                <td>@record.Faculty</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+else if (Model.SelectedSubjectId.HasValue || !string.IsNullOrEmpty(Model.SelectedGroup))
+{
+    <div class="alert alert-warning">
+        За обраними критеріями записів не знайдено.
+    </div>
+}

@@ -1,0 +1,64 @@
+﻿@model List<WebApplication2.Models.Entities.Faculty>
+
+@{
+    ViewData["Title"] = "Факультети";
+}
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Факультети</h1>
+        <a asp-action="Create" class="btn btn-success">
+            <i class="fas fa-plus"></i> Додати факультет
+        </a>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="card shadow">
+            <div class="card-body">
+                <table class="table table-hover">
+                    <thead class="thead-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Назва факультету</th>
+                            <th>Декан</th>
+                            <th>Корпус</th>
+                            <th>Телефон</th>
+                            <th class="text-center">Дії</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var faculty in Model)
+                        {
+                            <tr>
+                                <td><strong>@faculty.FacultyId</strong></td>
+                                <td>@faculty.Name</td>
+                                <td>@faculty.DeanName</td>
+                                <td>@faculty.BuildingNumber</td>
+                                <td>@faculty.PhoneNumber</td>
+                                <td class="text-center">
+                                    <div class="btn-group" role="group">
+                                        <a asp-action="Edit" asp-route-id="@faculty.FacultyId"
+                                           class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@faculty.FacultyId"
+                                           class="btn btn-sm btn-outline-danger">
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i> Факультетів не знайдено. Створіть перший факультет.
+        </div>
+    }
+</div>

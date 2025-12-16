@@ -1,0 +1,62 @@
+﻿@model List<WebApplication2.Models.ViewModels.SubjectWithDetails>
+
+@{
+    ViewData["Title"] = "Дисципліни";
+}
+
+<h1>Дисципліни</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Додати нову дисципліну</a>
+</p>
+
+<form method="get" class="form-inline mb-3">
+    <div class="form-group mr-2">
+        <label class="mr-2">Фільтр по кафедрі:</label>
+        <select name="departmentId" class="form-control" onchange="this.form.submit()">
+            <option value="all">Всі кафедри</option>
+            @foreach (var dept in ViewBag.Departments)
+            {
+                <option value="@dept.Value" selected="@(dept.Value == ViewBag.SelectedDepartmentId?.ToString())">
+                    @dept.Text
+                </option>
+            }
+        </select>
+    </div>
+</form>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Назва дисципліни</th>
+                <th>Викладач</th>
+                <th>Кафедра</th>
+                <th>Факультет</th>
+                <th>Дії</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var subject in Model)
+            {
+                <tr>
+                    <td>@subject.SubjectId</td>
+                    <td>@subject.Name</td>
+                    <td>@subject.TeacherName</td>
+                    <td>@subject.DepartmentName</td>
+                    <td>@subject.FacultyName</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@subject.SubjectId">Редагувати</a> |
+                        <a asp-action="Delete" asp-route-id="@subject.SubjectId">Видалити</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Дисциплін не знайдено.</p>
+}

@@ -1,0 +1,55 @@
+﻿@model WebApplication2.Models.Entities.Faculty
+
+@{
+    ViewData["Title"] = "Додати факультет";
+}
+
+<div class="container">
+    <h1>Додати новий факультет</h1>
+
+    <div class="card shadow">
+        <div class="card-body">
+            <form asp-action="Create">
+                <div class="form-group">
+                    <label asp-for="FacultyId" class="control-label">ID факультету</label>
+                    <input asp-for="FacultyId" class="form-control" />
+                    <span asp-validation-for="FacultyId" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Name" class="control-label">Назва факультету</label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="DeanName" class="control-label">ПІБ декана</label>
+                    <input asp-for="DeanName" class="form-control" />
+                    <span asp-validation-for="DeanName" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="BuildingNumber" class="control-label">Номер корпусу</label>
+                    <input asp-for="BuildingNumber" class="form-control" type="number" min="1" max="5" />
+                    <span asp-validation-for="BuildingNumber" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="PhoneNumber" class="control-label">Номер телефону</label>
+                    <input asp-for="PhoneNumber" class="form-control" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Зберегти
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Назад до списку
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

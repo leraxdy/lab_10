@@ -1,0 +1,60 @@
+﻿@model List<WebApplication2.Models.ViewModels.GroupWithDetails>
+
+@{
+    ViewData["Title"] = "Групи";
+}
+
+<h1>Групи</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Додати нову групу</a>
+</p>
+
+<form method="get" class="form-inline mb-3">
+    <div class="form-group mr-2">
+        <label class="mr-2">Фільтр по кафедрі:</label>
+        <select name="departmentId" class="form-control" onchange="this.form.submit()">
+            <option value="all">Всі кафедри</option>
+            @foreach (var dept in ViewBag.Departments)
+            {
+                <option value="@dept.Value" selected="@(dept.Value == ViewBag.SelectedDepartmentId?.ToString())">
+                    @dept.Text
+                </option>
+            }
+        </select>
+    </div>
+</form>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Номер групи</th>
+                <th>Кафедра</th>
+                <th>Факультет</th>
+                <th>Кількість студентів</th>
+                <th>Дії</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var group in Model)
+            {
+                <tr>
+                    <td>@group.GroupNumber</td>
+                    <td>@group.DepartmentName</td>
+                    <td>@group.FacultyName</td>
+                    <td>@group.StudentCount</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@group.GroupNumber">Редагувати</a> |
+                        <a asp-action="Delete" asp-route-id="@group.GroupNumber">Видалити</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Груп не знайдено.</p>
+}

@@ -1,0 +1,58 @@
+﻿@model List<WebApplication2.Models.Entities.Student>
+
+@{
+    ViewData["Title"] = "Студенти";
+}
+
+<h1>Студенти</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Додати нового студента</a>
+</p>
+
+<form method="get" class="form-inline mb-3">
+    <div class="form-group mr-2">
+        <label class="mr-2">Фільтр по групі:</label>
+        <select name="groupNumber" class="form-control" onchange="this.form.submit()">
+            <option value="all">Всі групи</option>
+            @foreach (var groupItem in ViewBag.Groups)
+            {
+                <option value="@groupItem.Value" selected="@(groupItem.Value == ViewBag.SelectedGroup?.ToString())">
+                    @groupItem.Text
+                </option>
+            }
+        </select>
+    </div>
+</form>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Номер залікової книги</th>
+                <th>ПІБ</th>
+                <th>Група</th>
+                <th>Дії</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var student in Model)
+            {
+                <tr>
+                    <td>@student.RecordBookNumber</td>
+                    <td>@student.FullName</td>
+                    <td>@student.GroupNumber</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@student.RecordBookNumber">Редагувати</a> |
+                        <a asp-action="Delete" asp-route-id="@student.RecordBookNumber">Видалити</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Студентів не знайдено.</p>
+}

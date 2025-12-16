@@ -1,0 +1,47 @@
+﻿@model WebApplication2.Models.Entities.Faculty
+
+@{
+    ViewData["Title"] = "Видалити факультет";
+}
+
+<div class="container">
+    <h1>Видалити факультет</h1>
+
+    <div class="alert alert-warning">
+        <h4>Ви впевнені, що хочете видалити цей факультет?</h4>
+        <p class="mb-0">Ця дія є незворотною.</p>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body">
+            <h4>Деталі факультету</h4>
+            <hr />
+            <dl class="row">
+                <dt class="col-sm-3">ID факультету:</dt>
+                <dd class="col-sm-9">@Model.FacultyId</dd>
+
+                <dt class="col-sm-3">Назва:</dt>
+                <dd class="col-sm-9">@Model.Name</dd>
+
+                <dt class="col-sm-3">Декан:</dt>
+                <dd class="col-sm-9">@Model.DeanName</dd>
+
+                <dt class="col-sm-3">Корпус:</dt>
+                <dd class="col-sm-9">@Model.BuildingNumber</dd>
+
+                <dt class="col-sm-3">Телефон:</dt>
+                <dd class="col-sm-9">@Model.PhoneNumber</dd>
+            </dl>
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="FacultyId" />
+                <button type="submit" class="btn btn-danger">
+                    <i class="fas fa-trash"></i> Видалити
+                </button>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Назад до списку
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
